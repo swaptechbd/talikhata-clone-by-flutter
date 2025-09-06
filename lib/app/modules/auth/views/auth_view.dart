@@ -68,9 +68,27 @@ class AuthView extends GetView<AuthController> {
                         height: 10,
                       ),
                       CustomTextField(
+                        controller: controller.numberController,
                         labelText: "মোবাইল নাম্বার",
-                        hintText: "01XXXXXXXXX",
+                        hintText: "1XXXXXXXXX",
                         prefixIcon: Icons.phone,
+                        prefixText: "+880 ",
+                        onChanged: (value) {
+                          if (!value.startsWith('1')) {
+                            snackBar(
+                              "মোবাইল নাম্বার প্রথম ডিজিট ১ হবে।",
+                            );
+                            controller.numberController.clear();
+                            return;
+                          }
+
+                          controller.number.value = value;
+                          controller.numberWithCountryCode.value = "+880$value";
+                        },
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(10),
+                        ],
                       ),
                       SizedBox(
                         height: 10,
@@ -99,24 +117,15 @@ class AuthView extends GetView<AuthController> {
                     ],
                   ),
                   Column(children: [
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
-                          padding: EdgeInsets.symmetric(vertical: 15),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: Text(
-                          "পরবর্তী",
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w800),
-                        ),
+                    Obx(
+                      () => CustomButton(
+                        label: "পরবর্তী",
+                        buttonType: controller.number.isEmpty ||
+                                controller.number.value.length < 10
+                            ? ButtonType.DISABLED
+                            : ButtonType.ENABLED,
+                        // isLoading: false,
+                        onTap: controller.loginOrRegister,
                       ),
                     ),
                     SizedBox(

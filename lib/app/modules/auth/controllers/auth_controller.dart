@@ -1,23 +1,11 @@
-import 'package:get/get.dart';
+import '../../../../exports.dart';
 
 class AuthController extends GetxController {
+  RxString number = RxString('');
+  RxString numberWithCountryCode = RxString('');
+  final numberController = TextEditingController();
 
-
-  final count = 0.obs;
-  @override
-  void onInit() {
-    super.onInit();
+  Future loginOrRegister() async {
+    Get.toNamed(Routes.OTP);
   }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
-  }
-
-  void increment() => count.value++;
 }
