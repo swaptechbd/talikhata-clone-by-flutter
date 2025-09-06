@@ -20,14 +20,14 @@ class AuthView extends GetView<AuthController> {
                 end: Alignment.bottomCenter,
               ),
             ),
-            padding: EdgeInsets.symmetric(vertical: 30, horizontal: 15),
+            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
             child: Center(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   SizedBox(
-                    height: 60,
+                    height: 40,
                   ),
                   SvgPicture.asset(
                     "assets/images/qr.svg",
@@ -48,7 +48,7 @@ class AuthView extends GetView<AuthController> {
             ),
           ),
           SizedBox(
-            height: 20,
+            height: 10,
           ),
           Expanded(
             child: Padding(
