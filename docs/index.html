@@ -1000,7 +1000,7 @@ code, .route__tag { font-family: var(--font-mono); }
   <div class="bar__inner wrap">
     <a class="brand" href="#top" aria-label="TallyKhata Clone home"><img class="brand__mark" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'>K</text></svg>" width="32" height="32" alt=""><span class="brand__name">TallyKhata Clone</span></a>
     <nav class="bar__end" aria-label="Primary">
-      <a class="chip" href="https://github.com/codewithriyad/talikhata-clone-by-flutter/releases/latest" data-release-link><span class="chip__dot" aria-hidden="true"></span><span data-bind="version">Latest</span></a>
+      <a class="chip" href="https://github.com/codewithriyad/talikhata-clone-by-flutter/releases/latest" data-release-link><span class="chip__dot" aria-hidden="true"></span><span data-bind="version">v1.1.0</span></a>
       <a class="bar__link" href="https://github.com/codewithriyad/talikhata-clone-by-flutter"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="bar__link-label">Source</span></a>
       <a class="btn btn--primary btn--small bar__cta" href="#download">Download</a>
     </nav>
@@ -1013,7 +1013,7 @@ code, .route__tag { font-family: var(--font-mono); }
       <div class="hero__side reveal" style="--i: 1">
         <p class="hero__lede">TallyKhata Clone is a Flutter rebuild of the TallyKhata-style digital ledger — track customer dues and payments on your phone, without paper notebooks.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary btn--large" href="#download" data-hero-cta><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a>
+          <a class="btn btn--primary btn--large" href="https://github.com/codewithriyad/talikhata-clone-by-flutter/archive/refs/tags/v1.1.0.zip" data-hero-cta><svg class="icon" aria-hidden="true"><use href="#i-android"/></svg><span>Download for Android</span></a>
           <a class="btn btn--quiet btn--large" href="#download">Other platforms</a>
         </div>
         <p class="hero__meta"><span data-hero-meta>Free to download</span><span class="hero__meta-sep" aria-hidden="true">·</span><span>By Swap Tech</span></p>
@@ -1047,7 +1047,7 @@ code, .route__tag { font-family: var(--font-mono); }
     <div class="wrap">
       <div class="download__head"><h2 class="section-title" id="download-title">Get TallyKhata Clone.</h2>
         <dl class="stats" data-needs-data>
-          <div class="stat"><dt>Latest release</dt><dd><a href="https://github.com/codewithriyad/talikhata-clone-by-flutter/releases/latest" data-release-link><span data-bind="version"></span></a> <span class="stat__sub" data-bind="released"></span></dd></div>
+          <div class="stat"><dt>Latest release</dt><dd><a href="https://github.com/codewithriyad/talikhata-clone-by-flutter/releases/latest" data-release-link><span data-bind="version">v1.1.0</span></a> <span class="stat__sub" data-bind="released"></span></dd></div>
           <div class="stat"><dt>Downloads, all releases</dt><dd data-bind="total"></dd></div>
           <div class="stat"><dt>GitHub stars</dt><dd data-bind="stars"></dd></div>
         </dl>
@@ -1057,8 +1057,8 @@ code, .route__tag { font-family: var(--font-mono); }
           <header class="featured__head"><svg class="featured__icon" aria-hidden="true"><use href="#i-android"/></svg>
             <div><h3 class="featured__name" id="p-android">Android<span class="tag tag--yours">Your system</span></h3><p class="featured__req">Android 8.0 or newer</p></div>
           </header>
-          <div class="featured__cta"><a class="btn btn--primary btn--large" href="https://github.com/codewithriyad/talikhata-clone-by-flutter/releases/latest" data-slot="link"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a>
-          <p class="featured__file"><span data-slot="file">arm64-v8a build</span> <span class="featured__size" data-slot="size"></span></p></div>
+          <div class="featured__cta"><a class="btn btn--primary btn--large" href="https://github.com/codewithriyad/talikhata-clone-by-flutter/archive/refs/tags/v1.1.0.zip" data-slot="link"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Download</span></a>
+          <p class="featured__file"><span data-slot="file">Source code (zip)</span> <span class="featured__size" data-slot="size"></span></p></div>
           <p class="featured__hint">Build the app with Flutter and connect your Firebase project to start recording entries.</p>
           <p class="featured__count" data-needs-data><span data-slot="count"></span> downloads</p>
         </div>
@@ -1320,6 +1320,7 @@ code, .route__tag { font-family: var(--font-mono); }
   const MISSING_TEXT = "Arrives with the next release";
 
   const showMissing = (item, link) => {
+    if (/\/download\/|\/archive\//.test(link.href)) return;
     item.classList.add("is-missing");
     link.href = `${RELEASES_PAGE}/latest`;
     link.setAttribute("aria-disabled", "true");
